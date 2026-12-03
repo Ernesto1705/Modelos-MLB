@@ -1,0 +1,748 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Punto de Quiebre NBA</title><style>
+:root{--bg:#07090d;--card:#0e1219;--card2:#121824;--line:#253044;--text:#f4f7fb;--muted:#9ba9bd;--green:#39d98a;--red:#ff6678;--amber:#ffc857;--blue:#74b9ff;--purple:#bc9cff;}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.45}.wrap{max-width:1580px;margin:auto;padding:30px 24px 70px}.hero{border:1px solid var(--line);background:linear-gradient(135deg,#111827,#080b11);border-radius:22px;padding:26px 28px;margin-bottom:22px}.hero h1{margin:0;font-size:30px;letter-spacing:.2px}.hero p{margin:8px 0 0;color:var(--muted)}.game{border:1px solid var(--line);background:var(--card);border-radius:22px;margin:24px 0;padding:24px;box-shadow:0 12px 40px rgba(0,0,0,.2)}.game-head{display:flex;gap:18px;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:18px}.matchup{font-size:28px;font-weight:800}.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:9px}.chip{display:inline-flex;padding:6px 10px;border-radius:999px;background:#171e2a;color:#cbd5e1;border:1px solid #273349;font-size:12px}.projection{text-align:right}.projection .score{font-size:28px;font-weight:800}.projection .lbl{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:1.2px}.alert{margin-top:14px;border:1px solid #783342;background:#2a1219;color:#ffd8dd;padding:12px 14px;border-radius:12px;font-weight:700}.warning{margin-top:12px;border:1px solid #725c28;background:#241d0c;color:#ffe8a6;padding:10px 12px;border-radius:12px}.teams{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}.team{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:15px}.team h3{margin:0 0 10px;font-size:18px}.metrics{display:grid;grid-template-columns:repeat(4,minmax(90px,1fr));gap:8px}.metric{background:#0b1018;padding:10px;border-radius:10px;border:1px solid #202a3b}.metric .k{font-size:10px;color:var(--muted);text-transform:uppercase}.metric .v{font-size:16px;font-weight:750;margin-top:3px}.markets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}.market{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:18px;min-height:180px;position:relative}.market.primary{border-color:#2e9e69;box-shadow:inset 0 0 0 1px rgba(57,217,138,.25)}.market h4{margin:0;color:#c6d2e4;font-size:12px;letter-spacing:1.2px;text-transform:uppercase}.pick{font-size:25px;font-weight:850;margin:8px 0}.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.badge{padding:5px 9px;border-radius:999px;font-size:11px;font-weight:750;border:1px solid #32405a;background:#182132}.call{color:#b8f5d4;border-color:#267a53;background:#103322}.nocall{color:#ffd0d6;border-color:#713441;background:#2b1218}.clean{color:#ffec9e;border-color:#8c7130;background:#332a0d}.primary-badge{color:#b9f7d5;border-color:#238151;background:#0d3521}.muted{color:var(--muted)}.evidence{margin-top:11px;color:#c7d2e3;font-size:13px}.layers{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:12px}.layer{background:#090e15;border:1px solid #202a3b;border-radius:9px;padding:9px}.layer .k{font-size:9px;color:#8493a8;text-transform:uppercase}.layer .v{font-size:14px;font-weight:800}.validators{margin-top:11px;font-size:12px;color:#b8c3d3}.best{margin-top:20px;padding:18px;border-radius:16px;border:1px solid #287b54;background:linear-gradient(90deg,#0c2d20,#101923)}.best .title{font-size:11px;letter-spacing:1.4px;text-transform:uppercase;color:#8de8b8}.best .value{font-size:26px;font-weight:900;margin-top:4px}.section{margin-top:34px}.section h2{font-size:24px;margin:0 0 14px}.top5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.top-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}.top-card .rank{color:var(--green);font-size:12px;font-weight:800}.top-card .p{font-size:18px;font-weight:850;margin-top:5px}.quick{width:100%;border-collapse:separate;border-spacing:0;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}.quick th,.quick td{padding:12px 10px;border-bottom:1px solid #1c2534;text-align:left;font-size:13px}.quick th{background:#111824;color:#aebbd0;font-size:11px;text-transform:uppercase;letter-spacing:.6px}.quick tr:last-child td{border-bottom:0}.qpick{display:inline-block;padding:7px 9px;border-radius:8px;line-height:1.25}.qpick.green{background:#123923;color:#bff7d5;border:1px solid #267b51;font-weight:800}.qpick.dim{color:#d7deea}.qpick.value{background:#332a0d;color:#ffec9e;border:1px solid #8c7130;font-weight:800}.qpick.value-watch{background:#201b12;color:#e8d9a8;border:1px solid #65572e}.qmeta{display:block;margin-top:3px;font-size:10px;color:#93a4bb;font-weight:700;white-space:nowrap}.qpick.green .qmeta{color:#a7eac5}.qpick.value .qmeta{color:#f5dda0}.foot{margin-top:26px;color:#7f8da3;font-size:11px}.nowrap{white-space:nowrap}@media(max-width:1050px){.markets{grid-template-columns:1fr}.top5{grid-template-columns:repeat(2,1fr)}.metrics{grid-template-columns:repeat(2,1fr)}}@media(max-width:700px){.wrap{padding:18px 12px}.teams{grid-template-columns:1fr}.top5{grid-template-columns:1fr}.quick{display:block;overflow-x:auto}.matchup{font-size:23px}}
+</style></head><body><div class="wrap">
+    <header class="hero"><h1>NBA · PUNTO DE QUIEBRE</h1><p>2-dic · Analítica predictiva · mercados ML, ATS, TT, OU y protección de línea</p></header>
+    
+        <section class="game">
+          <div class="game-head"><div><div class="matchup">MEM @ DET</div><div class="chips"><span class="chip">OU 216.5</span><span class="chip">ATS DET -7.5</span></div></div><div class="projection"><div class="lbl">Marcador estimado</div><div class="score">MEM 108 · DET 111</div></div></div>
+          <div class="alert">⚠️ ROSTER / TRANSFERIBILIDAD COMPROMETIDA</div>
+          <div class="teams">
+    <div class="team"><h3>MEM <span class="muted">· VISITANTE</span></h3><div class="metrics">
+      <div class="metric"><div class="k">W-L muestra</div><div class="v">7-3</div></div>
+      <div class="metric"><div class="k">W-L visitante</div><div class="v">4-2</div></div>
+      <div class="metric"><div class="k">Racha</div><div class="v">L2</div></div>
+      <div class="metric"><div class="k">Estabilidad</div><div class="v">NORMAL</div></div>
+      <div class="metric"><div class="k">GAP general</div><div class="v">+7.2</div></div>
+      <div class="metric"><div class="k">GAP visitante</div><div class="v">+2.5</div></div>
+      <div class="metric"><div class="k">GAP matchup</div><div class="v">-12.0</div></div>
+    </div></div>
+    <div class="team"><h3>DET <span class="muted">· LOCAL</span></h3><div class="metrics">
+      <div class="metric"><div class="k">W-L muestra</div><div class="v">6-4</div></div>
+      <div class="metric"><div class="k">W-L local</div><div class="v">2-2</div></div>
+      <div class="metric"><div class="k">Racha</div><div class="v">W1</div></div>
+      <div class="metric"><div class="k">Estabilidad</div><div class="v">HIGH VOL</div></div>
+      <div class="metric"><div class="k">GAP general</div><div class="v">+3.5</div></div>
+      <div class="metric"><div class="k">GAP local</div><div class="v">+4.5</div></div>
+      <div class="metric"><div class="k">GAP matchup</div><div class="v">+12.0</div></div>
+    </div></div></div>
+          <div class="markets">
+    <div class="market ">
+      <h4>ML</h4>
+      <div class="pick">DET ML</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza MEDIA</span><span class="badge">NORMAL</span></div>
+      <div class="evidence">Señal moderada</div>
+      <div class="validators">3/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>ATS</h4>
+      <div class="pick">DET -7.5</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza BAJA</span><span class="badge">NORMAL</span></div>
+      <div class="evidence">Señal moderada</div>
+      <div class="validators">2/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>TT</h4>
+      <div class="pick">MEM TT Over 104.5</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza ALTA</span><span class="badge">HIGH VOL</span></div>
+      <div class="evidence">Consistencia estadística alta · volatilidad elevada</div>
+      <div class="validators">1/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>OU</h4>
+      <div class="pick">Over 216.5</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza BAJA</span><span class="badge">HIGH VOL</span></div>
+      <div class="evidence">Señal moderada · volatilidad elevada</div>
+      <div class="validators">1/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>TEASER ATS</h4>
+      <div class="pick">MEM +12.5</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza MEDIA</span><span class="badge">NORMAL</span></div>
+      <div class="evidence">Señal moderada</div>
+      <div class="validators">1/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>TEASER OU</h4>
+      <div class="pick">Over 210.5</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza MEDIA</span><span class="badge">HIGH VOL</span></div>
+      <div class="evidence">Señal moderada · volatilidad elevada</div>
+      <div class="validators">2/3 validadores recientes</div>
+    </div></div>
+          <div class="best"><div class="title">Postura más accionable del juego</div><div class="value">MEM TT Over 104.5 · NO CALL</div><div class="muted">Consistencia estadística alta · volatilidad elevada</div></div>
+        </section>
+        <section class="game">
+          <div class="game-head"><div><div class="matchup">DEN @ PHI</div><div class="chips"><span class="chip">OU 227.0</span><span class="chip">ATS PHI +6.5</span></div></div><div class="projection"><div class="lbl">Marcador estimado</div><div class="score">DEN 117 · PHI 114</div></div></div>
+          <div class="alert">⚠️ ROSTER / TRANSFERIBILIDAD COMPROMETIDA</div>
+          <div class="teams">
+    <div class="team"><h3>DEN <span class="muted">· VISITANTE</span></h3><div class="metrics">
+      <div class="metric"><div class="k">W-L muestra</div><div class="v">6-4</div></div>
+      <div class="metric"><div class="k">W-L visitante</div><div class="v">4-2</div></div>
+      <div class="metric"><div class="k">Racha</div><div class="v">L2</div></div>
+      <div class="metric"><div class="k">Estabilidad</div><div class="v">HIGH VOL</div></div>
+      <div class="metric"><div class="k">GAP general</div><div class="v">-1.2</div></div>
+      <div class="metric"><div class="k">GAP visitante</div><div class="v">+1.0</div></div>
+      <div class="metric"><div class="k">GAP matchup</div><div class="v">+14.5</div></div>
+    </div></div>
+    <div class="team"><h3>PHI <span class="muted">· LOCAL</span></h3><div class="metrics">
+      <div class="metric"><div class="k">W-L muestra</div><div class="v">8-2</div></div>
+      <div class="metric"><div class="k">W-L local</div><div class="v">5-1</div></div>
+      <div class="metric"><div class="k">Racha</div><div class="v">W1</div></div>
+      <div class="metric"><div class="k">Estabilidad</div><div class="v">HIGH VOL</div></div>
+      <div class="metric"><div class="k">GAP general</div><div class="v">+2.0</div></div>
+      <div class="metric"><div class="k">GAP local</div><div class="v">+2.8</div></div>
+      <div class="metric"><div class="k">GAP matchup</div><div class="v">-14.5</div></div>
+    </div></div></div>
+          <div class="markets">
+    <div class="market ">
+      <h4>ML</h4>
+      <div class="pick">DEN ML</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza BAJA</span><span class="badge">NORMAL</span></div>
+      <div class="evidence">Señal moderada</div>
+      <div class="validators">1/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>ATS</h4>
+      <div class="pick">PHI +6.5</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza MEDIA</span><span class="badge">NORMAL</span></div>
+      <div class="evidence">Señal moderada</div>
+      <div class="validators">2/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>TT</h4>
+      <div class="pick">PHI TT Over 110.5</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza MEDIA</span><span class="badge">HIGH VOL</span></div>
+      <div class="evidence">Señal moderada · volatilidad elevada</div>
+      <div class="validators">1/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>OU</h4>
+      <div class="pick">Under 227.0</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza BAJA</span><span class="badge">HIGH VOL</span></div>
+      <div class="evidence">Señal moderada · volatilidad elevada</div>
+      <div class="validators">3/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>TEASER ATS</h4>
+      <div class="pick">PHI +9.5</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza MEDIA</span><span class="badge">NORMAL</span></div>
+      <div class="evidence">Señal moderada</div>
+      <div class="validators">2/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>TEASER OU</h4>
+      <div class="pick">Over 220.5</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza MEDIA</span><span class="badge">HIGH VOL</span></div>
+      <div class="evidence">Señal moderada · volatilidad elevada</div>
+      <div class="validators">0/3 validadores recientes</div>
+    </div></div>
+          <div class="best"><div class="title">Postura más accionable del juego</div><div class="value">PHI +9.5 · NO CALL</div><div class="muted">Señal moderada</div></div>
+        </section>
+        <section class="game">
+          <div class="game-head"><div><div class="matchup">CHA @ BOS</div><div class="chips"><span class="chip">OU 207.0</span><span class="chip">ATS BOS -12</span></div></div><div class="projection"><div class="lbl">Marcador estimado</div><div class="score">CHA 104 · BOS 109</div></div></div>
+          <div class="alert">⚠️ CAMBIO RELEVANTE DE ROSTER</div>
+          <div class="teams">
+    <div class="team"><h3>CHA <span class="muted">· VISITANTE</span></h3><div class="metrics">
+      <div class="metric"><div class="k">W-L muestra</div><div class="v">2-8</div></div>
+      <div class="metric"><div class="k">W-L visitante</div><div class="v">0-4</div></div>
+      <div class="metric"><div class="k">Racha</div><div class="v">W1</div></div>
+      <div class="metric"><div class="k">Estabilidad</div><div class="v">NORMAL</div></div>
+      <div class="metric"><div class="k">GAP general</div><div class="v">-5.6</div></div>
+      <div class="metric"><div class="k">GAP visitante</div><div class="v">-7.8</div></div>
+      <div class="metric"><div class="k">GAP matchup</div><div class="v">-9.0</div></div>
+    </div></div>
+    <div class="team"><h3>BOS <span class="muted">· LOCAL</span></h3><div class="metrics">
+      <div class="metric"><div class="k">W-L muestra</div><div class="v">4-6</div></div>
+      <div class="metric"><div class="k">W-L local</div><div class="v">1-2</div></div>
+      <div class="metric"><div class="k">Racha</div><div class="v">W1</div></div>
+      <div class="metric"><div class="k">Estabilidad</div><div class="v">HIGH VOL</div></div>
+      <div class="metric"><div class="k">GAP general</div><div class="v">+4.3</div></div>
+      <div class="metric"><div class="k">GAP local</div><div class="v">+8.7</div></div>
+      <div class="metric"><div class="k">GAP matchup</div><div class="v">+9.0</div></div>
+    </div></div></div>
+          <div class="markets">
+    <div class="market ">
+      <h4>ML</h4>
+      <div class="pick">BOS ML</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza MEDIA</span><span class="badge">HIGH VOL</span></div>
+      <div class="evidence">Señal moderada · volatilidad elevada</div>
+      <div class="validators">2/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>ATS</h4>
+      <div class="pick">CHA +12</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza BAJA</span><span class="badge">HIGH VOL</span></div>
+      <div class="evidence">Señal moderada · volatilidad elevada</div>
+      <div class="validators">1/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>TT</h4>
+      <div class="pick">CHA TT Over 97.5</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza MEDIA</span><span class="badge">HIGH VOL</span></div>
+      <div class="evidence">Señal moderada · volatilidad elevada</div>
+      <div class="validators">2/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>OU</h4>
+      <div class="pick">Over 207.0</div>
+      <div class="row"><span class="badge call">CALL</span><span class="badge">Confianza MEDIA</span><span class="badge">NORMAL</span></div>
+      <div class="evidence">Señal moderada</div>
+      <div class="validators">2/3 validadores recientes</div>
+    </div>
+    <div class="market primary">
+      <h4>TEASER ATS</h4>
+      <div class="pick">CHA +16</div>
+      <div class="row"><span class="badge call">CALL</span><span class="badge">Confianza MUY ALTA</span><span class="badge">HIGH VOL</span><span class="badge primary-badge">🏆 MÁS ACCIONABLE</span></div>
+      <div class="evidence">Consistencia estadística muy alta · volatilidad elevada</div>
+      <div class="validators">1/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>TEASER OU</h4>
+      <div class="pick">Over 206.0</div>
+      <div class="row"><span class="badge call">CALL</span><span class="badge">Confianza ALTA</span><span class="badge">NORMAL</span></div>
+      <div class="evidence">Consistencia estadística alta</div>
+      <div class="validators">2/3 validadores recientes</div>
+    </div></div>
+          <div class="best"><div class="title">Postura más accionable del juego</div><div class="value">CHA +16 · CALL</div><div class="muted">Consistencia estadística muy alta · volatilidad elevada</div></div>
+        </section>
+        <section class="game">
+          <div class="game-head"><div><div class="matchup">ORL @ DALL</div><div class="chips"><span class="chip">OU 218.0</span><span class="chip">ATS DALL -1.5</span></div></div><div class="projection"><div class="lbl">Marcador estimado</div><div class="score">ORL 115 · DALL 112</div></div></div>
+          <div class="alert">⚠️ ROSTER / TRANSFERIBILIDAD COMPROMETIDA</div>
+          <div class="teams">
+    <div class="team"><h3>ORL <span class="muted">· VISITANTE</span></h3><div class="metrics">
+      <div class="metric"><div class="k">W-L muestra</div><div class="v">7-3</div></div>
+      <div class="metric"><div class="k">W-L visitante</div><div class="v">6-1</div></div>
+      <div class="metric"><div class="k">Racha</div><div class="v">W2</div></div>
+      <div class="metric"><div class="k">Estabilidad</div><div class="v">LOW VOL</div></div>
+      <div class="metric"><div class="k">GAP general</div><div class="v">+3.1</div></div>
+      <div class="metric"><div class="k">GAP visitante</div><div class="v">+6.6</div></div>
+      <div class="metric"><div class="k">GAP matchup</div><div class="v">+6.0</div></div>
+    </div></div>
+    <div class="team"><h3>DALL <span class="muted">· LOCAL</span></h3><div class="metrics">
+      <div class="metric"><div class="k">W-L muestra</div><div class="v">6-4</div></div>
+      <div class="metric"><div class="k">W-L local</div><div class="v">3-1</div></div>
+      <div class="metric"><div class="k">Racha</div><div class="v">L1</div></div>
+      <div class="metric"><div class="k">Estabilidad</div><div class="v">NORMAL</div></div>
+      <div class="metric"><div class="k">GAP general</div><div class="v">-5.0</div></div>
+      <div class="metric"><div class="k">GAP local</div><div class="v">+2.8</div></div>
+      <div class="metric"><div class="k">GAP matchup</div><div class="v">-6.0</div></div>
+    </div></div></div>
+          <div class="markets">
+    <div class="market ">
+      <h4>ML</h4>
+      <div class="pick">ORL ML</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza MEDIA</span><span class="badge">HIGH VOL</span></div>
+      <div class="evidence">Señal moderada · volatilidad elevada</div>
+      <div class="validators">3/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>ATS</h4>
+      <div class="pick">ORL +1.5</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza MEDIA</span><span class="badge">HIGH VOL</span></div>
+      <div class="evidence">Señal moderada · volatilidad elevada</div>
+      <div class="validators">3/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>TT</h4>
+      <div class="pick">ORL TT Over 108.5</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza MEDIA</span><span class="badge">NORMAL</span></div>
+      <div class="evidence">Señal moderada</div>
+      <div class="validators">2/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>OU</h4>
+      <div class="pick">Over 218.0</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza MEDIA</span><span class="badge">LOW VOL</span></div>
+      <div class="evidence">Señal moderada · baja volatilidad</div>
+      <div class="validators">2/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>TEASER ATS</h4>
+      <div class="pick">ORL +5.5</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza ALTA</span><span class="badge">HIGH VOL</span></div>
+      <div class="evidence">Consistencia estadística alta · volatilidad elevada</div>
+      <div class="validators">3/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>TEASER OU</h4>
+      <div class="pick">Over 211.5</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza ALTA</span><span class="badge">LOW VOL</span></div>
+      <div class="evidence">Consistencia estadística alta · baja volatilidad</div>
+      <div class="validators">2/3 validadores recientes</div>
+    </div></div>
+          <div class="best"><div class="title">Postura más accionable del juego</div><div class="value">ORL +5.5 · NO CALL</div><div class="muted">Consistencia estadística alta · volatilidad elevada</div></div>
+        </section>
+        <section class="game">
+          <div class="game-head"><div><div class="matchup">NYK @ MIL</div><div class="chips"><span class="chip">OU 220.5</span><span class="chip">ATS MIL +7.5</span></div></div><div class="projection"><div class="lbl">Marcador estimado</div><div class="score">NYK 115 · MIL 109</div></div></div>
+          <div class="alert">⚠️ CAMBIO RELEVANTE DE ROSTER</div>
+          <div class="teams">
+    <div class="team"><h3>NYK <span class="muted">· VISITANTE</span></h3><div class="metrics">
+      <div class="metric"><div class="k">W-L muestra</div><div class="v">6-4</div></div>
+      <div class="metric"><div class="k">W-L visitante</div><div class="v">3-2</div></div>
+      <div class="metric"><div class="k">Racha</div><div class="v">L3</div></div>
+      <div class="metric"><div class="k">Estabilidad</div><div class="v">LOW VOL</div></div>
+      <div class="metric"><div class="k">GAP general</div><div class="v">+0.8</div></div>
+      <div class="metric"><div class="k">GAP visitante</div><div class="v">+1.6</div></div>
+      <div class="metric"><div class="k">GAP matchup</div><div class="v">+15.0</div></div>
+    </div></div>
+    <div class="team"><h3>MIL <span class="muted">· LOCAL</span></h3><div class="metrics">
+      <div class="metric"><div class="k">W-L muestra</div><div class="v">3-7</div></div>
+      <div class="metric"><div class="k">W-L local</div><div class="v">2-3</div></div>
+      <div class="metric"><div class="k">Racha</div><div class="v">W2</div></div>
+      <div class="metric"><div class="k">Estabilidad</div><div class="v">NORMAL</div></div>
+      <div class="metric"><div class="k">GAP general</div><div class="v">-3.7</div></div>
+      <div class="metric"><div class="k">GAP local</div><div class="v">-1.8</div></div>
+      <div class="metric"><div class="k">GAP matchup</div><div class="v">-15.0</div></div>
+    </div></div></div>
+          <div class="markets">
+    <div class="market ">
+      <h4>ML</h4>
+      <div class="pick">NYK ML</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza BAJA</span><span class="badge">LOW VOL</span></div>
+      <div class="evidence">Señal moderada · baja volatilidad</div>
+      <div class="validators">1/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>ATS</h4>
+      <div class="pick">MIL +7.5</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza MEDIA</span><span class="badge">LOW VOL</span></div>
+      <div class="evidence">Señal moderada · baja volatilidad</div>
+      <div class="validators">2/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>TT</h4>
+      <div class="pick">NYK TT Under 114.0</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza BAJA</span><span class="badge">LOW VOL</span></div>
+      <div class="evidence">Señal moderada · baja volatilidad</div>
+      <div class="validators">0/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>OU</h4>
+      <div class="pick">Over 220.5</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza BAJA</span><span class="badge">NORMAL</span></div>
+      <div class="evidence">Señal moderada</div>
+      <div class="validators">2/3 validadores recientes</div>
+    </div>
+    <div class="market primary">
+      <h4>TEASER ATS</h4>
+      <div class="pick">MIL +10.5</div>
+      <div class="row"><span class="badge call">CALL</span><span class="badge">Confianza ALTA</span><span class="badge">LOW VOL</span><span class="badge primary-badge">🏆 MÁS ACCIONABLE</span></div>
+      <div class="evidence">Consistencia estadística alta · baja volatilidad</div>
+      <div class="validators">2/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>TEASER OU</h4>
+      <div class="pick">Over 218.5</div>
+      <div class="row"><span class="badge call">CALL</span><span class="badge">Confianza MEDIA</span><span class="badge">NORMAL</span></div>
+      <div class="evidence">Señal moderada</div>
+      <div class="validators">2/3 validadores recientes</div>
+    </div></div>
+          <div class="best"><div class="title">Postura más accionable del juego</div><div class="value">MIL +10.5 · CALL</div><div class="muted">Consistencia estadística alta · baja volatilidad</div></div>
+        </section>
+        <section class="game">
+          <div class="game-head"><div><div class="matchup">IND @ ATL</div><div class="chips"><span class="chip">OU 228.0</span><span class="chip">ATS ATL -6.5</span></div></div><div class="projection"><div class="lbl">Marcador estimado</div><div class="score">IND 109 · ATL 115</div></div></div>
+          <div class="alert">⚠️ ROSTER / TRANSFERIBILIDAD COMPROMETIDA</div>
+          <div class="teams">
+    <div class="team"><h3>IND <span class="muted">· VISITANTE</span></h3><div class="metrics">
+      <div class="metric"><div class="k">W-L muestra</div><div class="v">4-6</div></div>
+      <div class="metric"><div class="k">W-L visitante</div><div class="v">1-4</div></div>
+      <div class="metric"><div class="k">Racha</div><div class="v">W1</div></div>
+      <div class="metric"><div class="k">Estabilidad</div><div class="v">NORMAL</div></div>
+      <div class="metric"><div class="k">GAP general</div><div class="v">-2.6</div></div>
+      <div class="metric"><div class="k">GAP visitante</div><div class="v">-1.4</div></div>
+      <div class="metric"><div class="k">GAP matchup</div><div class="v">-8.8</div></div>
+    </div></div>
+    <div class="team"><h3>ATL <span class="muted">· LOCAL</span></h3><div class="metrics">
+      <div class="metric"><div class="k">W-L muestra</div><div class="v">7-3</div></div>
+      <div class="metric"><div class="k">W-L local</div><div class="v">3-1</div></div>
+      <div class="metric"><div class="k">Racha</div><div class="v">L1</div></div>
+      <div class="metric"><div class="k">Estabilidad</div><div class="v">NORMAL</div></div>
+      <div class="metric"><div class="k">GAP general</div><div class="v">+4.1</div></div>
+      <div class="metric"><div class="k">GAP local</div><div class="v">+4.2</div></div>
+      <div class="metric"><div class="k">GAP matchup</div><div class="v">+8.8</div></div>
+    </div></div></div>
+          <div class="markets">
+    <div class="market ">
+      <h4>ML</h4>
+      <div class="pick">ATL ML</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza MEDIA</span><span class="badge">NORMAL</span></div>
+      <div class="evidence">Señal moderada</div>
+      <div class="validators">1/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>ATS</h4>
+      <div class="pick">IND +6.5</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza BAJA</span><span class="badge">NORMAL</span></div>
+      <div class="evidence">Señal moderada</div>
+      <div class="validators">3/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>TT</h4>
+      <div class="pick">IND TT Under 111.0</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza BAJA</span><span class="badge">NORMAL</span></div>
+      <div class="evidence">Señal moderada</div>
+      <div class="validators">2/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>OU</h4>
+      <div class="pick">Under 228.0</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza BAJA</span><span class="badge">HIGH VOL</span></div>
+      <div class="evidence">Señal moderada · volatilidad elevada</div>
+      <div class="validators">2/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>TEASER ATS</h4>
+      <div class="pick">IND +10.5</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza MEDIA</span><span class="badge">NORMAL</span></div>
+      <div class="evidence">Señal moderada</div>
+      <div class="validators">3/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>TEASER OU</h4>
+      <div class="pick">Under 231.5</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza BAJA</span><span class="badge">HIGH VOL</span></div>
+      <div class="evidence">Señal moderada · volatilidad elevada</div>
+      <div class="validators">3/3 validadores recientes</div>
+    </div></div>
+          <div class="best"><div class="title">Postura más accionable del juego</div><div class="value">IND +10.5 · NO CALL</div><div class="muted">Señal moderada</div></div>
+        </section>
+        <section class="game">
+          <div class="game-head"><div><div class="matchup">BKN @ OKC</div><div class="chips"><span class="chip">OU 221.5</span><span class="chip">ATS OKC -11.5</span></div></div><div class="projection"><div class="lbl">Marcador estimado</div><div class="score">BKN 107 · OKC 115</div></div></div>
+          <div class="alert">⚠️ ROSTER / TRANSFERIBILIDAD COMPROMETIDA</div>
+          <div class="teams">
+    <div class="team"><h3>BKN <span class="muted">· VISITANTE</span></h3><div class="metrics">
+      <div class="metric"><div class="k">W-L muestra</div><div class="v">3-7</div></div>
+      <div class="metric"><div class="k">W-L visitante</div><div class="v">3-3</div></div>
+      <div class="metric"><div class="k">Racha</div><div class="v">L1</div></div>
+      <div class="metric"><div class="k">Estabilidad</div><div class="v">HIGH VOL</div></div>
+      <div class="metric"><div class="k">GAP general</div><div class="v">-7.8</div></div>
+      <div class="metric"><div class="k">GAP visitante</div><div class="v">-4.3</div></div>
+      <div class="metric"><div class="k">GAP matchup</div><div class="v">-18.7</div></div>
+    </div></div>
+    <div class="team"><h3>OKC <span class="muted">· LOCAL</span></h3><div class="metrics">
+      <div class="metric"><div class="k">W-L muestra</div><div class="v">3-7</div></div>
+      <div class="metric"><div class="k">W-L local</div><div class="v">1-2</div></div>
+      <div class="metric"><div class="k">Racha</div><div class="v">W1</div></div>
+      <div class="metric"><div class="k">Estabilidad</div><div class="v">LOW VOL</div></div>
+      <div class="metric"><div class="k">GAP general</div><div class="v">-1.0</div></div>
+      <div class="metric"><div class="k">GAP local</div><div class="v">-2.0</div></div>
+      <div class="metric"><div class="k">GAP matchup</div><div class="v">+18.7</div></div>
+    </div></div></div>
+          <div class="markets">
+    <div class="market ">
+      <h4>ML</h4>
+      <div class="pick">OKC ML</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza BAJA</span><span class="badge">HIGH VOL</span></div>
+      <div class="evidence">Señal moderada · volatilidad elevada</div>
+      <div class="validators">3/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>ATS</h4>
+      <div class="pick">BKN +11.5</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza MEDIA</span><span class="badge">HIGH VOL</span></div>
+      <div class="evidence">Señal moderada · volatilidad elevada</div>
+      <div class="validators">3/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>TT</h4>
+      <div class="pick">OKC TT Under 116.5</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza MEDIA</span><span class="badge">NORMAL</span></div>
+      <div class="evidence">Señal moderada</div>
+      <div class="validators">3/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>OU</h4>
+      <div class="pick">Over 221.5</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza BAJA</span><span class="badge">LOW VOL</span></div>
+      <div class="evidence">Señal moderada · baja volatilidad</div>
+      <div class="validators">0/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>TEASER ATS</h4>
+      <div class="pick">BKN +12.5</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza MEDIA</span><span class="badge">HIGH VOL</span></div>
+      <div class="evidence">Señal moderada · volatilidad elevada</div>
+      <div class="validators">3/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>TEASER OU</h4>
+      <div class="pick">Under 226.5</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza BAJA</span><span class="badge">LOW VOL</span></div>
+      <div class="evidence">Señal moderada · baja volatilidad</div>
+      <div class="validators">3/3 validadores recientes</div>
+    </div></div>
+          <div class="best"><div class="title">Postura más accionable del juego</div><div class="value">BKN +12.5 · NO CALL</div><div class="muted">Señal moderada · volatilidad elevada</div></div>
+        </section>
+        <section class="game">
+          <div class="game-head"><div><div class="matchup">LAL @ NOP</div><div class="chips"><span class="chip">OU 229.5</span><span class="chip">ATS NOP +9</span></div></div><div class="projection"><div class="lbl">Marcador estimado</div><div class="score">LAL 113 · NOP 107</div></div></div>
+          <div class="alert">⚠️ CAMBIO RELEVANTE DE ROSTER</div>
+          <div class="teams">
+    <div class="team"><h3>LAL <span class="muted">· VISITANTE</span></h3><div class="metrics">
+      <div class="metric"><div class="k">W-L muestra</div><div class="v">7-3</div></div>
+      <div class="metric"><div class="k">W-L visitante</div><div class="v">4-2</div></div>
+      <div class="metric"><div class="k">Racha</div><div class="v">L1</div></div>
+      <div class="metric"><div class="k">Estabilidad</div><div class="v">NORMAL</div></div>
+      <div class="metric"><div class="k">GAP general</div><div class="v">+3.8</div></div>
+      <div class="metric"><div class="k">GAP visitante</div><div class="v">+4.8</div></div>
+      <div class="metric"><div class="k">GAP matchup</div><div class="v">+10.8</div></div>
+    </div></div>
+    <div class="team"><h3>NOP <span class="muted">· LOCAL</span></h3><div class="metrics">
+      <div class="metric"><div class="k">W-L muestra</div><div class="v">3-7</div></div>
+      <div class="metric"><div class="k">W-L local</div><div class="v">1-4</div></div>
+      <div class="metric"><div class="k">Racha</div><div class="v">W1</div></div>
+      <div class="metric"><div class="k">Estabilidad</div><div class="v">NORMAL</div></div>
+      <div class="metric"><div class="k">GAP general</div><div class="v">-5.8</div></div>
+      <div class="metric"><div class="k">GAP local</div><div class="v">-7.0</div></div>
+      <div class="metric"><div class="k">GAP matchup</div><div class="v">-10.8</div></div>
+    </div></div></div>
+          <div class="markets">
+    <div class="market primary">
+      <h4>ML</h4>
+      <div class="pick">LAL ML</div>
+      <div class="row"><span class="badge call">CALL</span><span class="badge">Confianza MUY ALTA</span><span class="badge">NORMAL</span><span class="badge primary-badge">🏆 MÁS ACCIONABLE</span></div>
+      <div class="evidence">Consistencia estadística muy alta</div>
+      <div class="validators">1/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>ATS</h4>
+      <div class="pick">NOP +9</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza BAJA</span><span class="badge">NORMAL</span></div>
+      <div class="evidence">Señal moderada</div>
+      <div class="validators">2/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>TT</h4>
+      <div class="pick">LAL TT Under 119.5</div>
+      <div class="row"><span class="badge call">CALL</span><span class="badge">Confianza ALTA</span><span class="badge">NORMAL</span></div>
+      <div class="evidence">Consistencia estadística alta</div>
+      <div class="validators">3/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>OU</h4>
+      <div class="pick">Under 229.5</div>
+      <div class="row"><span class="badge call">CALL</span><span class="badge">Confianza ALTA</span><span class="badge">NORMAL</span></div>
+      <div class="evidence">Consistencia estadística alta</div>
+      <div class="validators">3/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>TEASER ATS</h4>
+      <div class="pick">NOP +14</div>
+      <div class="row"><span class="badge call">CALL</span><span class="badge">Confianza MUY ALTA</span><span class="badge">NORMAL</span></div>
+      <div class="evidence">Consistencia estadística muy alta</div>
+      <div class="validators">3/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>TEASER OU</h4>
+      <div class="pick">Under 235.0</div>
+      <div class="row"><span class="badge call">CALL</span><span class="badge">Confianza MUY ALTA</span><span class="badge">NORMAL</span></div>
+      <div class="evidence">Consistencia estadística muy alta</div>
+      <div class="validators">3/3 validadores recientes</div>
+    </div></div>
+          <div class="best"><div class="title">Postura más accionable del juego</div><div class="value">LAL ML · CALL</div><div class="muted">Consistencia estadística muy alta</div></div>
+        </section>
+        <section class="game">
+          <div class="game-head"><div><div class="matchup">TOR @ SAS</div><div class="chips"><span class="chip">OU 215.5</span><span class="chip">ATS SAS -13.5</span></div></div><div class="projection"><div class="lbl">Marcador estimado</div><div class="score">TOR 108 · SAS 113</div></div></div>
+          <div class="alert">⚠️ ROSTER / TRANSFERIBILIDAD COMPROMETIDA</div>
+          <div class="teams">
+    <div class="team"><h3>TOR <span class="muted">· VISITANTE</span></h3><div class="metrics">
+      <div class="metric"><div class="k">W-L muestra</div><div class="v">3-7</div></div>
+      <div class="metric"><div class="k">W-L visitante</div><div class="v">1-2</div></div>
+      <div class="metric"><div class="k">Racha</div><div class="v">L1</div></div>
+      <div class="metric"><div class="k">Estabilidad</div><div class="v">LOW VOL</div></div>
+      <div class="metric"><div class="k">GAP general</div><div class="v">-0.3</div></div>
+      <div class="metric"><div class="k">GAP visitante</div><div class="v">-4.3</div></div>
+      <div class="metric"><div class="k">GAP matchup</div><div class="v">-10.5</div></div>
+    </div></div>
+    <div class="team"><h3>SAS <span class="muted">· LOCAL</span></h3><div class="metrics">
+      <div class="metric"><div class="k">W-L muestra</div><div class="v">7-3</div></div>
+      <div class="metric"><div class="k">W-L local</div><div class="v">5-1</div></div>
+      <div class="metric"><div class="k">Racha</div><div class="v">L1</div></div>
+      <div class="metric"><div class="k">Estabilidad</div><div class="v">HIGH VOL</div></div>
+      <div class="metric"><div class="k">GAP general</div><div class="v">+9.7</div></div>
+      <div class="metric"><div class="k">GAP local</div><div class="v">+14.2</div></div>
+      <div class="metric"><div class="k">GAP matchup</div><div class="v">+10.5</div></div>
+    </div></div></div>
+          <div class="markets">
+    <div class="market ">
+      <h4>ML</h4>
+      <div class="pick">SAS ML</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza ALTA</span><span class="badge">NORMAL</span></div>
+      <div class="evidence">Consistencia estadística alta</div>
+      <div class="validators">2/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>ATS</h4>
+      <div class="pick">TOR +13.5</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza ALTA</span><span class="badge">NORMAL</span></div>
+      <div class="evidence">Consistencia estadística alta</div>
+      <div class="validators">3/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>TT</h4>
+      <div class="pick">TOR TT Over 101.0</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza MUY ALTA</span><span class="badge">NORMAL</span></div>
+      <div class="evidence">Consistencia estadística muy alta</div>
+      <div class="validators">3/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>OU</h4>
+      <div class="pick">Over 215.5</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza ALTA</span><span class="badge">NORMAL</span></div>
+      <div class="evidence">Consistencia estadística alta</div>
+      <div class="validators">3/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>TEASER ATS</h4>
+      <div class="pick">TOR +18.5</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza EXCEPCIONAL</span><span class="badge">NORMAL</span></div>
+      <div class="evidence">Métricas excepcionales</div>
+      <div class="validators">3/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>TEASER OU</h4>
+      <div class="pick">Over 212.0</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza MUY ALTA</span><span class="badge">NORMAL</span></div>
+      <div class="evidence">Consistencia estadística muy alta</div>
+      <div class="validators">3/3 validadores recientes</div>
+    </div></div>
+          <div class="best"><div class="title">Postura más accionable del juego</div><div class="value">TOR +18.5 · NO CALL</div><div class="muted">Métricas excepcionales</div></div>
+        </section>
+        <section class="game">
+          <div class="game-head"><div><div class="matchup">SAC @ PHX</div><div class="chips"><span class="chip">OU 223.5</span><span class="chip">ATS PHX -9.5</span></div></div><div class="projection"><div class="lbl">Marcador estimado</div><div class="score">SAC 107 · PHX 115</div></div></div>
+          <div class="alert">⚠️ CAMBIO RELEVANTE DE ROSTER</div>
+          <div class="teams">
+    <div class="team"><h3>SAC <span class="muted">· VISITANTE</span></h3><div class="metrics">
+      <div class="metric"><div class="k">W-L muestra</div><div class="v">1-9</div></div>
+      <div class="metric"><div class="k">W-L visitante</div><div class="v">0-2</div></div>
+      <div class="metric"><div class="k">Racha</div><div class="v">L4</div></div>
+      <div class="metric"><div class="k">Estabilidad</div><div class="v">LOW VOL</div></div>
+      <div class="metric"><div class="k">GAP general</div><div class="v">-12.5</div></div>
+      <div class="metric"><div class="k">GAP visitante</div><div class="v">-10.5</div></div>
+      <div class="metric"><div class="k">GAP matchup</div><div class="v">-15.0</div></div>
+    </div></div>
+    <div class="team"><h3>PHX <span class="muted">· LOCAL</span></h3><div class="metrics">
+      <div class="metric"><div class="k">W-L muestra</div><div class="v">5-5</div></div>
+      <div class="metric"><div class="k">W-L local</div><div class="v">1-3</div></div>
+      <div class="metric"><div class="k">Racha</div><div class="v">L4</div></div>
+      <div class="metric"><div class="k">Estabilidad</div><div class="v">NORMAL</div></div>
+      <div class="metric"><div class="k">GAP general</div><div class="v">+1.1</div></div>
+      <div class="metric"><div class="k">GAP local</div><div class="v">-4.2</div></div>
+      <div class="metric"><div class="k">GAP matchup</div><div class="v">+15.0</div></div>
+    </div></div></div>
+          <div class="markets">
+    <div class="market primary">
+      <h4>ML</h4>
+      <div class="pick">PHX ML</div>
+      <div class="row"><span class="badge call">CALL</span><span class="badge">Confianza ALTA</span><span class="badge">LOW VOL</span><span class="badge primary-badge">🏆 MÁS ACCIONABLE</span></div>
+      <div class="evidence">Consistencia estadística alta · baja volatilidad</div>
+      <div class="validators">2/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>ATS</h4>
+      <div class="pick">PHX -9.5</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza BAJA</span><span class="badge">LOW VOL</span></div>
+      <div class="evidence">Señal moderada · baja volatilidad</div>
+      <div class="validators">1/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>TT</h4>
+      <div class="pick">SAC TT Under 107.0</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza BAJA</span><span class="badge">LOW VOL</span></div>
+      <div class="evidence">Señal moderada · baja volatilidad</div>
+      <div class="validators">2/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>OU</h4>
+      <div class="pick">Under 223.5</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza BAJA</span><span class="badge">NORMAL</span></div>
+      <div class="evidence">Señal moderada</div>
+      <div class="validators">2/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>TEASER ATS</h4>
+      <div class="pick">SAC +13.5</div>
+      <div class="row"><span class="badge call">CALL</span><span class="badge">Confianza MEDIA</span><span class="badge">LOW VOL</span></div>
+      <div class="evidence">Señal moderada · baja volatilidad</div>
+      <div class="validators">2/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>TEASER OU</h4>
+      <div class="pick">Over 217.0</div>
+      <div class="row"><span class="badge call">CALL</span><span class="badge">Confianza MEDIA</span><span class="badge">NORMAL</span></div>
+      <div class="evidence">Señal moderada</div>
+      <div class="validators">2/3 validadores recientes</div>
+    </div></div>
+          <div class="best"><div class="title">Postura más accionable del juego</div><div class="value">PHX ML · CALL</div><div class="muted">Consistencia estadística alta · baja volatilidad</div></div>
+        </section>
+        <section class="game">
+          <div class="game-head"><div><div class="matchup">MIN @ LAC</div><div class="chips"><span class="chip">OU 216.5</span><span class="chip">ATS LAC +5</span></div></div><div class="projection"><div class="lbl">Marcador estimado</div><div class="score">MIN 112 · LAC 107</div></div></div>
+          <div class="alert">⚠️ ROSTER / TRANSFERIBILIDAD COMPROMETIDA</div>
+          <div class="teams">
+    <div class="team"><h3>MIN <span class="muted">· VISITANTE</span></h3><div class="metrics">
+      <div class="metric"><div class="k">W-L muestra</div><div class="v">7-3</div></div>
+      <div class="metric"><div class="k">W-L visitante</div><div class="v">3-0</div></div>
+      <div class="metric"><div class="k">Racha</div><div class="v">W2</div></div>
+      <div class="metric"><div class="k">Estabilidad</div><div class="v">NORMAL</div></div>
+      <div class="metric"><div class="k">GAP general</div><div class="v">+5.9</div></div>
+      <div class="metric"><div class="k">GAP visitante</div><div class="v">+11.3</div></div>
+      <div class="metric"><div class="k">GAP matchup</div><div class="v">-1.8</div></div>
+    </div></div>
+    <div class="team"><h3>LAC <span class="muted">· LOCAL</span></h3><div class="metrics">
+      <div class="metric"><div class="k">W-L muestra</div><div class="v">3-7</div></div>
+      <div class="metric"><div class="k">W-L local</div><div class="v">2-2</div></div>
+      <div class="metric"><div class="k">Racha</div><div class="v">W1</div></div>
+      <div class="metric"><div class="k">Estabilidad</div><div class="v">LOW VOL</div></div>
+      <div class="metric"><div class="k">GAP general</div><div class="v">-6.1</div></div>
+      <div class="metric"><div class="k">GAP local</div><div class="v">-4.2</div></div>
+      <div class="metric"><div class="k">GAP matchup</div><div class="v">+1.8</div></div>
+    </div></div></div>
+          <div class="markets">
+    <div class="market ">
+      <h4>ML</h4>
+      <div class="pick">MIN ML</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza MEDIA</span><span class="badge">LOW VOL</span></div>
+      <div class="evidence">Señal moderada · baja volatilidad</div>
+      <div class="validators">2/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>ATS</h4>
+      <div class="pick">LAC +5</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza BAJA</span><span class="badge">LOW VOL</span></div>
+      <div class="evidence">Señal moderada · baja volatilidad</div>
+      <div class="validators">1/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>TT</h4>
+      <div class="pick">LAC TT Under 106.0</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza MEDIA</span><span class="badge">LOW VOL</span></div>
+      <div class="evidence">Señal moderada · baja volatilidad</div>
+      <div class="validators">3/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>OU</h4>
+      <div class="pick">Under 216.5</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza BAJA</span><span class="badge">LOW VOL</span></div>
+      <div class="evidence">Señal moderada · baja volatilidad</div>
+      <div class="validators">1/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>TEASER ATS</h4>
+      <div class="pick">LAC +10</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza ALTA</span><span class="badge">LOW VOL</span></div>
+      <div class="evidence">Consistencia estadística alta · baja volatilidad</div>
+      <div class="validators">2/3 validadores recientes</div>
+    </div>
+    <div class="market ">
+      <h4>TEASER OU</h4>
+      <div class="pick">Under 223.0</div>
+      <div class="row"><span class="badge nocall">NO CALL</span><span class="badge">Confianza ALTA</span><span class="badge">LOW VOL</span></div>
+      <div class="evidence">Consistencia estadística alta · baja volatilidad</div>
+      <div class="validators">2/3 validadores recientes</div>
+    </div></div>
+          <div class="best"><div class="title">Postura más accionable del juego</div><div class="value">LAC +10 · NO CALL</div><div class="muted">Consistencia estadística alta · baja volatilidad</div></div>
+        </section>
+    <section class="section"><h2>Top 5 posturas más accionables · mercados centrales</h2><div class="top5"><div class="top-card"><div class="rank">#1</div><div class="muted">LAL @ NOP · ML</div><div class="p">LAL ML</div><div class="muted">Confianza MUY ALTA</div></div><div class="top-card"><div class="rank">#2</div><div class="muted">LAL @ NOP · TT</div><div class="p">LAL TT Under 119.5</div><div class="muted">Confianza ALTA</div></div><div class="top-card"><div class="rank">#3</div><div class="muted">SAC @ PHX · ML</div><div class="p">PHX ML</div><div class="muted">Confianza ALTA</div></div><div class="top-card"><div class="rank">#4</div><div class="muted">LAL @ NOP · OU</div><div class="p">Under 229.5</div><div class="muted">Confianza ALTA</div></div><div class="top-card"><div class="rank">#5</div><div class="muted">CHA @ BOS · OU</div><div class="p">Over 207.0</div><div class="muted">Confianza MEDIA</div></div></div></section>
+    <section class="section"><h2>Listado rápido · valor por mercado</h2><p class="muted">Cada columna muestra la postura y su valor porcentual del motor. Verde = postura global más accionable; la columna MEJOR VALOR CENTRAL selecciona entre ML, ATS, TT y OU, priorizando CALL. Si no existe CALL central, se marca OBSERVAR · NO CALL. El valor % es un score del modelo, no una cuota implícita ni una probabilidad calibrada.</p>
+    <table class="quick"><thead><tr><th>Juego</th><th>ML</th><th>ATS</th><th>TT</th><th>OU</th><th>Teaser ATS</th><th>Teaser OU</th><th>Mejor valor central</th></tr></thead><tbody><tr><td class="nowrap"><b>MEM @ DET</b> ⚠️</td><td><span class="qpick dim">DET ML<span class="qmeta">Valor 60.8% · NO CALL</span></span></td><td><span class="qpick dim">DET -7.5<span class="qmeta">Valor 54.8% · NO CALL</span></span></td><td><span class="qpick dim">MEM TT Over 104.5<span class="qmeta">Valor 67.8% · NO CALL</span></span></td><td><span class="qpick dim">Over 216.5<span class="qmeta">Valor 53.2% · NO CALL</span></span></td><td><span class="qpick dim">MEM +12.5<span class="qmeta">Valor 65.5% · NO CALL</span></span></td><td><span class="qpick dim">Over 210.5<span class="qmeta">Valor 66.0% · NO CALL</span></span></td><td><span class="qpick value-watch"><b>TT</b> · MEM TT Over 104.5<span class="qmeta">Mejor valor central 67.8% · OBSERVAR · NO CALL</span></span></td></tr><tr><td class="nowrap"><b>DEN @ PHI</b> ⚠️</td><td><span class="qpick dim">DEN ML<span class="qmeta">Valor 59.5% · NO CALL</span></span></td><td><span class="qpick dim">PHI +6.5<span class="qmeta">Valor 60.7% · NO CALL</span></span></td><td><span class="qpick dim">PHI TT Over 110.5<span class="qmeta">Valor 63.8% · NO CALL</span></span></td><td><span class="qpick dim">Under 227.0<span class="qmeta">Valor 57.1% · NO CALL</span></span></td><td><span class="qpick dim">PHI +9.5<span class="qmeta">Valor 64.2% · NO CALL</span></span></td><td><span class="qpick dim">Over 220.5<span class="qmeta">Valor 61.2% · NO CALL</span></span></td><td><span class="qpick value-watch"><b>TT</b> · PHI TT Over 110.5<span class="qmeta">Mejor valor central 63.8% · OBSERVAR · NO CALL</span></span></td></tr><tr><td class="nowrap"><b>CHA @ BOS</b></td><td><span class="qpick dim">BOS ML<span class="qmeta">Valor 66.3% · NO CALL</span></span></td><td><span class="qpick dim">CHA +12<span class="qmeta">Valor 59.7% · NO CALL</span></span></td><td><span class="qpick dim">CHA TT Over 97.5<span class="qmeta">Valor 64.8% · NO CALL</span></span></td><td><span class="qpick dim">Over 207.0<span class="qmeta">Valor 65.9% · CALL</span></span></td><td><span class="qpick green">CHA +16<span class="qmeta">Valor 74.5% · CALL</span></span></td><td><span class="qpick dim">Over 206.0<span class="qmeta">Valor 69.9% · CALL</span></span></td><td><span class="qpick value"><b>OU</b> · Over 207.0<span class="qmeta">Mejor valor central 65.9% · CALL</span></span></td></tr><tr><td class="nowrap"><b>ORL @ DALL</b> ⚠️</td><td><span class="qpick dim">ORL ML<span class="qmeta">Valor 61.7% · NO CALL</span></span></td><td><span class="qpick dim">ORL +1.5<span class="qmeta">Valor 61.7% · NO CALL</span></span></td><td><span class="qpick dim">ORL TT Over 108.5<span class="qmeta">Valor 66.0% · NO CALL</span></span></td><td><span class="qpick dim">Over 218.0<span class="qmeta">Valor 66.0% · NO CALL</span></span></td><td><span class="qpick dim">ORL +5.5<span class="qmeta">Valor 73.7% · NO CALL</span></span></td><td><span class="qpick dim">Over 211.5<span class="qmeta">Valor 70.2% · NO CALL</span></span></td><td><span class="qpick value-watch"><b>OU</b> · Over 218.0<span class="qmeta">Mejor valor central 66.0% · OBSERVAR · NO CALL</span></span></td></tr><tr><td class="nowrap"><b>NYK @ MIL</b></td><td><span class="qpick dim">NYK ML<span class="qmeta">Valor 58.8% · NO CALL</span></span></td><td><span class="qpick dim">MIL +7.5<span class="qmeta">Valor 60.2% · NO CALL</span></span></td><td><span class="qpick dim">NYK TT Under 114.0<span class="qmeta">Valor 55.8% · NO CALL</span></span></td><td><span class="qpick dim">Over 220.5<span class="qmeta">Valor 57.0% · NO CALL</span></span></td><td><span class="qpick green">MIL +10.5<span class="qmeta">Valor 71.7% · CALL</span></span></td><td><span class="qpick dim">Over 218.5<span class="qmeta">Valor 64.8% · CALL</span></span></td><td><span class="qpick value-watch"><b>ATS</b> · MIL +7.5<span class="qmeta">Mejor valor central 60.2% · OBSERVAR · NO CALL</span></span></td></tr><tr><td class="nowrap"><b>IND @ ATL</b> ⚠️</td><td><span class="qpick dim">ATL ML<span class="qmeta">Valor 65.7% · NO CALL</span></span></td><td><span class="qpick dim">IND +6.5<span class="qmeta">Valor 52.6% · NO CALL</span></span></td><td><span class="qpick dim">IND TT Under 111.0<span class="qmeta">Valor 59.2% · NO CALL</span></span></td><td><span class="qpick dim">Under 228.0<span class="qmeta">Valor 50.5% · NO CALL</span></span></td><td><span class="qpick dim">IND +10.5<span class="qmeta">Valor 66.3% · NO CALL</span></span></td><td><span class="qpick dim">Under 231.5<span class="qmeta">Valor 56.5% · NO CALL</span></span></td><td><span class="qpick value-watch"><b>ML</b> · ATL ML<span class="qmeta">Mejor valor central 65.7% · OBSERVAR · NO CALL</span></span></td></tr><tr><td class="nowrap"><b>BKN @ OKC</b> ⚠️</td><td><span class="qpick dim">OKC ML<span class="qmeta">Valor 55.4% · NO CALL</span></span></td><td><span class="qpick dim">BKN +11.5<span class="qmeta">Valor 64.9% · NO CALL</span></span></td><td><span class="qpick dim">OKC TT Under 116.5<span class="qmeta">Valor 62.7% · NO CALL</span></span></td><td><span class="qpick dim">Over 221.5<span class="qmeta">Valor 50.5% · NO CALL</span></span></td><td><span class="qpick dim">BKN +12.5<span class="qmeta">Valor 66.6% · NO CALL</span></span></td><td><span class="qpick dim">Under 226.5<span class="qmeta">Valor 59.0% · NO CALL</span></span></td><td><span class="qpick value-watch"><b>ATS</b> · BKN +11.5<span class="qmeta">Mejor valor central 64.9% · OBSERVAR · NO CALL</span></span></td></tr><tr><td class="nowrap"><b>LAL @ NOP</b></td><td><span class="qpick green">LAL ML<span class="qmeta">Valor 77.0% · CALL</span></span></td><td><span class="qpick dim">NOP +9<span class="qmeta">Valor 56.4% · NO CALL</span></span></td><td><span class="qpick dim">LAL TT Under 119.5<span class="qmeta">Valor 71.5% · CALL</span></span></td><td><span class="qpick dim">Under 229.5<span class="qmeta">Valor 69.8% · CALL</span></span></td><td><span class="qpick dim">NOP +14<span class="qmeta">Valor 74.2% · CALL</span></span></td><td><span class="qpick dim">Under 235.0<span class="qmeta">Valor 74.1% · CALL</span></span></td><td><span class="qpick value"><b>ML</b> · LAL ML<span class="qmeta">Mejor valor central 77.0% · CALL</span></span></td></tr><tr><td class="nowrap"><b>TOR @ SAS</b> ⚠️</td><td><span class="qpick dim">SAS ML<span class="qmeta">Valor 69.1% · NO CALL</span></span></td><td><span class="qpick dim">TOR +13.5<span class="qmeta">Valor 68.4% · NO CALL</span></span></td><td><span class="qpick dim">TOR TT Over 101.0<span class="qmeta">Valor 81.2% · NO CALL</span></span></td><td><span class="qpick dim">Over 215.5<span class="qmeta">Valor 71.8% · NO CALL</span></span></td><td><span class="qpick dim">TOR +18.5<span class="qmeta">Valor 85.2% · NO CALL</span></span></td><td><span class="qpick dim">Over 212.0<span class="qmeta">Valor 74.4% · NO CALL</span></span></td><td><span class="qpick value-watch"><b>TT</b> · TOR TT Over 101.0<span class="qmeta">Mejor valor central 81.2% · OBSERVAR · NO CALL</span></span></td></tr><tr><td class="nowrap"><b>SAC @ PHX</b></td><td><span class="qpick green">PHX ML<span class="qmeta">Valor 70.0% · CALL</span></span></td><td><span class="qpick dim">PHX -9.5<span class="qmeta">Valor 51.3% · NO CALL</span></span></td><td><span class="qpick dim">SAC TT Under 107.0<span class="qmeta">Valor 57.2% · NO CALL</span></span></td><td><span class="qpick dim">Under 223.5<span class="qmeta">Valor 56.0% · NO CALL</span></span></td><td><span class="qpick dim">SAC +13.5<span class="qmeta">Valor 64.0% · CALL</span></span></td><td><span class="qpick dim">Over 217.0<span class="qmeta">Valor 63.1% · CALL</span></span></td><td><span class="qpick value"><b>ML</b> · PHX ML<span class="qmeta">Mejor valor central 70.0% · CALL</span></span></td></tr><tr><td class="nowrap"><b>MIN @ LAC</b> ⚠️</td><td><span class="qpick dim">MIN ML<span class="qmeta">Valor 62.5% · NO CALL</span></span></td><td><span class="qpick dim">LAC +5<span class="qmeta">Valor 52.8% · NO CALL</span></span></td><td><span class="qpick dim">LAC TT Under 106.0<span class="qmeta">Valor 60.6% · NO CALL</span></span></td><td><span class="qpick dim">Under 216.5<span class="qmeta">Valor 52.5% · NO CALL</span></span></td><td><span class="qpick dim">LAC +10<span class="qmeta">Valor 70.6% · NO CALL</span></span></td><td><span class="qpick dim">Under 223.0<span class="qmeta">Valor 70.0% · NO CALL</span></span></td><td><span class="qpick value-watch"><b>ML</b> · MIN ML<span class="qmeta">Mejor valor central 62.5% · OBSERVAR · NO CALL</span></span></td></tr></tbody></table></section>
+    <div class="foot">Punto de Quiebre NBA · información analítica. Las líneas pueden moverse; verifica el mercado vigente antes de usar una postura.</div>
+    </div></body></html>
